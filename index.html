@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Validation & API Fetch</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #121216;
+      color: #f4f4f6;
+      max-width: 720px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.5;
+    }
+
+    .card {
+      background: #1d1d24;
+      border: 1px solid #32323d;
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .field {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      background: #121216;
+      color: #f4f4f6;
+      border: 1px solid #4a4a58;
+      border-radius: 6px;
+      padding: 0.55rem 0.75rem;
+      font-family: inherit;
+    }
+
+    [aria-invalid="true"] {
+      border-color: #f56565;
+    }
+
+    .error-text {
+      color: #feb2b2;
+      font-size: 0.9rem;
+      min-height: 1.2rem;
+      margin-top: 0.25rem;
+    }
+
+    .status-text {
+      margin-top: 0.75rem;
+      font-weight: 600;
+      color: #68d391;
+    }
+
+    button {
+      background: #2b6cb0;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.6rem 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Contact & API Fetch Lab</h1>
+
+  <section class="card">
+    <h2>Feedback Form</h2>
+    <form id="feedback-form" novalidate>
+      <div class="field">
+        <label for="full-name">Full Name</label>
+        <input id="full-name" name="fullName" type="text" required>
+        <div id="name-error" class="error-text" aria-live="polite"></div>
+      </div>
+
+      <div class="field">
+        <label for="email-input">Email Address</label>
+        <input id="email-input" name="email" type="email" required>
+        <div id="email-error" class="error-text" aria-live="polite"></div>
+      </div>
+
+      <div class="field">
+        <label for="topic-input">Topic</label>
+        <input id="topic-input" name="topic" type="text" required>
+        <div id="topic-error" class="error-text" aria-live="polite"></div>
+      </div>
+
+      <div class="field">
+        <label for="message-input">Message</label>
+        <textarea id="message-input" name="message" rows="4" required></textarea>
+        <div id="message-error" class="error-text" aria-live="polite"></div>
+      </div>
+
+      <button type="submit">Submit Form</button>
+      <div id="form-status" class="status-text" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Bonus: Public API Data</h2>
+    <button id="load-api-btn" type="button">Fetch Sample Post</button>
+    <div id="api-result" aria-live="polite">
+      <p>Click the button to load data from the API.</p>
+    </div>
+  </section>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
